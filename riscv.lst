@@ -5,79 +5,37 @@ riscv.elf:     file format elf32-littleriscv
 Disassembly of section .text:
 
 00000000 <_start>:
-   0:	20000b13          	li	s6,512
-   4:	118b0493          	addi	s1,s6,280
-   8:	1fc00913          	li	s2,508
-   c:	2545f9b7          	lui	s3,0x2545f
-  10:	49198993          	addi	s3,s3,1169 # 2545f491 <DELAY+0x2542f491>
-  14:	01010a37          	lui	s4,0x1010
-  18:	101a0a13          	addi	s4,s4,257 # 1010101 <DELAY+0xfe0101>
-  1c:	3f3f4ab7          	lui	s5,0x3f3f4
-  20:	f3fa8a93          	addi	s5,s5,-193 # 3f3f3f3f <DELAY+0x3f3c3f3f>
+   0:	20000513          	li	a0,512
+   4:	00050283          	lb	t0,0(a0)
+   8:	00150303          	lb	t1,1(a0)
+   c:	00250383          	lb	t2,2(a0)
+  10:	00350e03          	lb	t3,3(a0)
+  14:	01c50023          	sb	t3,0(a0)
+  18:	007500a3          	sb	t2,1(a0)
+  1c:	00650123          	sb	t1,2(a0)
+  20:	005501a3          	sb	t0,3(a0)
 
-00000024 <frame>:
-  24:	000b0413          	mv	s0,s6
-
-00000028 <word>:
-  28:	01042283          	lw	t0,16(s0)
-  2c:	01442303          	lw	t1,20(s0)
-  30:	01842383          	lw	t2,24(s0)
-  34:	00831e13          	slli	t3,t1,0x8
-  38:	0182df13          	srli	t5,t0,0x18
-  3c:	01ee6e33          	or	t3,t3,t5
-  40:	00835e93          	srli	t4,t1,0x8
-  44:	01839f13          	slli	t5,t2,0x18
-  48:	01eeeeb3          	or	t4,t4,t5
-  4c:	00d99f13          	slli	t5,s3,0xd
-  50:	01e9c9b3          	xor	s3,s3,t5
-  54:	0119df13          	srli	t5,s3,0x11
-  58:	01e9c9b3          	xor	s3,s3,t5
-  5c:	00599f13          	slli	t5,s3,0x5
-  60:	01e9c9b3          	xor	s3,s3,t5
-  64:	0149ff33          	and	t5,s3,s4
-  68:	0019df93          	srli	t6,s3,0x1
-  6c:	014fffb3          	and	t6,t6,s4
-  70:	01ff7533          	and	a0,t5,t6
-  74:	00af45b3          	xor	a1,t5,a0
-  78:	00851613          	slli	a2,a0,0x8
-  7c:	40a60533          	sub	a0,a2,a0
-  80:	00859613          	slli	a2,a1,0x8
-  84:	40b605b3          	sub	a1,a2,a1
-  88:	01c34633          	xor	a2,t1,t3
-  8c:	00b67633          	and	a2,a2,a1
-  90:	00c34333          	xor	t1,t1,a2
-  94:	01d34633          	xor	a2,t1,t4
-  98:	00a67633          	and	a2,a2,a0
-  9c:	00c34333          	xor	t1,t1,a2
-  a0:	0029df13          	srli	t5,s3,0x2
-  a4:	014f7f33          	and	t5,t5,s4
-  a8:	008f1613          	slli	a2,t5,0x8
-  ac:	41e60f33          	sub	t5,a2,t5
-  b0:	00131613          	slli	a2,t1,0x1
-  b4:	00667633          	and	a2,a2,t1
-  b8:	00664633          	xor	a2,a2,t1
-  bc:	01e67633          	and	a2,a2,t5
-  c0:	00c34333          	xor	t1,t1,a2
-  c4:	00642023          	sw	t1,0(s0)
-  c8:	00440413          	addi	s0,s0,4
-  cc:	f4941ee3          	bne	s0,s1,28 <word>
-  d0:	0154a023          	sw	s5,0(s1)
-  d4:	0154a223          	sw	s5,4(s1)
-  d8:	0154a423          	sw	s5,8(s1)
-  dc:	0154a623          	sw	s5,12(s1)
-  e0:	0154a823          	sw	s5,16(s1)
-  e4:	01392023          	sw	s3,0(s2)
-  e8:	00030537          	lui	a0,0x30
-
-000000ec <delay>:
-  ec:	fff50513          	addi	a0,a0,-1 # 2ffff <frame_end+0x2fccf>
-  f0:	fe051ee3          	bnez	a0,ec <delay>
-  f4:	f31ff06f          	j	24 <frame>
+00000024 <end>:
+  24:	0000006f          	j	24 <end>
 
 Disassembly of section .data:
 
 00000200 <frame_buffer>:
+ 200:	ff300c03          	lb	s8,-13(zero) # fffffff3 <frame_end+0xfffffcc7>
+ 204:	333c                	.insn	2, 0x333c
+ 206:	aaaa000f          	.insn	4, 0xaaaa000f
+ 20a:	aaaa                	.insn	2, 0xaaaa
+ 20c:	333c                	.insn	2, 0x333c
+ 20e:	0c03000f          	.insn	4, 0x0c03000f
+ 212:	ff30                	.insn	2, 0xff30
 	...
+ 318:	ff300c03          	lb	s8,-13(zero) # fffffff3 <frame_end+0xfffffcc7>
+ 31c:	333c                	.insn	2, 0x333c
+ 31e:	aaaa000f          	.insn	4, 0xaaaa000f
+ 322:	aaaa                	.insn	2, 0xaaaa
+ 324:	333c                	.insn	2, 0x333c
+ 326:	0c03000f          	.insn	4, 0x0c03000f
+ 32a:	ff30                	.insn	2, 0xff30
 
 Disassembly of section .riscv.attributes:
 
